@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario Estudiante</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+        button { margin-top: 12px; padding: 8px 16px; background-color: #1976D2; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        a { margin-left: 8px; text-decoration: none; padding: 8px 16px; background-color: gray; color: white; border-radius: 4px; }
+        .error { color: red; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+<h1 th:text="${estudiante.id != null} ? 'Editar Estudiante' : 'Nuevo Estudiante'"></h1>
+
+<form th:action="@{/estudiantes}" th:object="${estudiante}" method="post">
+    <input type="hidden" th:if="${estudiante.id != null}" th:field="*{id}" />
+
+    <label for="nombre">Nombre:</label>
+    <input type="text" th:field="*{nombre}" id="nombre" />
+    <div class="error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></div>
+
+    <label for="apellido">Apellido:</label>
+    <input type="text" th:field="*{apellido}" id="apellido" />
+    <div class="error" th:if="${#fields.hasErrors('apellido')}" th:errors="*{apellido}"></div>
+
+    <label for="correo">Correo:</label>
+    <input type="email" th:field="*{correo}" id="correo" />
+    <div class="error" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}"></div>
+
+    <label for="carrera">Carrera:</label>
+    <input type="text" th:field="*{carrera}" id="carrera" />
+    <div class="error" th:if="${#fields.hasErrors('carrera')}" th:errors="*{carrera}"></div>
+
+    <button type="submit" th:text="${estudiante.id != null} ? 'Actualizar' : 'Guardar'"></button>
+    <a th:href="@{/estudiantes}">Cancelar</a>
+</form>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmar Eliminación</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; text-align: center; }
+        .btn { padding: 10px 20px; margin: 5px; border-radius: 4px; text-decoration: none; color: white; }
+        .confirm { background-color: #F44336; }
+        .cancel { background-color: #4CAF50; }
+    </style>
+</head>
+<body>
+<h2>¿Estás seguro que deseas eliminar este estudiante?</h2>
+
+<form th:action="@{/estudiantes/eliminar/{id}(id=${estudiante.id})}" method="get">
+    <button type="submit" class="btn confirm">Sí, eliminar</button>
+    <a th:href="@{/estudiantes}" class="btn cancel">Cancelar</a>
+</form>
+</body>
+</html>
